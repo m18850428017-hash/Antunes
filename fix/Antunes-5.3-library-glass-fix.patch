@@ -1,0 +1,45 @@
+diff --git a/Sources/Kumone/Features/IOSMainWindow.swift b/Sources/Kumone/Features/IOSMainWindow.swift
+index 42f67d6..8138b0e 100644
+--- a/Sources/Kumone/Features/IOSMainWindow.swift
++++ b/Sources/Kumone/Features/IOSMainWindow.swift
+@@ -3419,8 +3419,12 @@ struct IOSLibraryView: View {
+         }
+     }
+ 
++    /// 「我的」页玻璃卡片底材。
++    /// iOS 26 的滚动卡片不再使用原生 `.glassEffect`：`LazyVStack` 里的多个液态玻璃表面
++    /// 在快速上下滑动时会持续重采样/重排，触发主线程卡死；这里统一走磨砂材质，
++    /// 原生液态玻璃只留给底栏、导航栏等固定控件。
+     @ViewBuilder
+-    private var pre26GlassCardBackground: some View {
++    private var glassCardBackground: some View {
+         let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
+         if customGlass {
+             AnyuGlassSurface(shape: shape)
+@@ -3455,7 +3459,7 @@ struct IOSLibraryView: View {
+                             }
+                             .padding(.vertical, section.header.isEmpty ? 8 : 0)
+                             .buttonStyle(LibraryGlassRowButtonStyle(showsChevron: !section.header.isEmpty, minHeight: rowMinHeight))
+-                            .background { pre26GlassCardBackground }
++                            .background { glassCardBackground }
+                             .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                         }
+                     }
+@@ -3498,7 +3502,7 @@ struct IOSLibraryView: View {
+             }
+             .padding(.vertical, hasHeader ? 0 : 8)
+             .buttonStyle(LibraryGlassRowButtonStyle(showsChevron: showsChevron, minHeight: rowMinHeight))
+-            .background { pre26GlassCardBackground }
++            .background { glassCardBackground }
+             .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+         }
+     }
+@@ -3897,7 +3901,7 @@ struct IOSLibraryView: View {
+                             .padding(.vertical, section.header.isEmpty ? 8 : 0)
+                             .buttonStyle(LibraryGlassRowButtonStyle(showsChevron: !section.header.isEmpty, minHeight: rowMinHeight))
+                             .navigationLinkIndicatorVisibility(.hidden)
+-                            .appGlassEffect(.clear, in: RoundedRectangle(cornerRadius: 24))
++                            .background { glassCardBackground }
+                         }
+                     }
+                 }
