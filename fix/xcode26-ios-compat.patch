@@ -1,0 +1,26 @@
+diff --git a/Sources/Kumone/Features/Detail/LocalPlaylistDetailView.swift b/Sources/Kumone/Features/Detail/LocalPlaylistDetailView.swift
+index 19d40fe..8b46b98 100644
+--- a/Sources/Kumone/Features/Detail/LocalPlaylistDetailView.swift
++++ b/Sources/Kumone/Features/Detail/LocalPlaylistDetailView.swift
+@@ -229,6 +229,10 @@ struct LocalPlaylistsListView: View {
+ struct LocalPlaylistDetailView: View {
+     let playlistID: String
+ 
++    init(playlistID: String) {
++        self.playlistID = playlistID
++    }
++
+     @ObservedObject private var store = LocalPlaylistStore.shared
+     @EnvironmentObject private var player: PlayerService
+     @ObservedObject private var settings = SettingsManager.shared
+@@ -426,6 +426,10 @@ struct QQExploreView: View {
+ 
+ struct QQAlbumDetailView: View {
+     let album: QQMusicAuth.AlbumSummary
++
++    init(album: QQMusicAuth.AlbumSummary) {
++        self.album = album
++    }
+     @ObservedObject private var qqAuth = QQMusicAuth.shared
+     private var player: PlayerService { PlayerService.shared }
+     @State private var detail: QQMusicAuth.AlbumDetail?
